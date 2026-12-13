@@ -7,7 +7,7 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/src/BundleArchive/bin/Debug/net10.0/BundleArchive.dll",
+            "program": "${workspaceFolder}/src/BundleArchive/bin/Debug/net11.0/BundleArchive.dll",
             "args": [
                 "test",
                 "${workspaceFolder}/workspace/input"
