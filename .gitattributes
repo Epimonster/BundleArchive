@@ -1,0 +1,20 @@
+
+* text=auto
+
+*.cs text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.csproj text eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.bin binary
+*.bundle binary
+*.vrcw binary
+*.vrca binary
+*.xdelta binary
+*.vcdiff binary

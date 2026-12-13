@@ -1,0 +1,80 @@
+
+# Local private workspace
+/workspace/
+
+# Unity asset bundles
+*.vrcw
+*.vrca
+*.bundle
+*.unity3d
+*.assetbundle
+
+# Databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Delta files
+*.xdelta
+*.vcdiff
+*.delta
+
+# Compressed archives
+*.7z
+*.zip
+*.tar
+*.gz
+*.xz
+*.lzma
+
+# .NET build artifacts
+**/bin/
+**/obj/
+**/publish/
+**/TestResults/
+artifacts/
+
+# Native build artifacts
+**/build/
+**/CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+*.dll
+*.exe
+*.lib
+*.so
+*.dylib
+*.a
+*.o
+*.obj
+*.pdb
+
+# IDE-specific files
+.vs/
+.idea/
+*.user
+*.suo
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+Thumbs.db
+.DS_Store

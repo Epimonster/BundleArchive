@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BundleArchive/BundleArchive.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BundleArchive.Tests/BundleArchive.Tests.csproj" />
+  </Folder>
+</Solution>
