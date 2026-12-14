@@ -15,4 +15,19 @@
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <LzmaNativeDir>$(MSBuildProjectDirectory)/../../native/build/lzma/19.00/Release</LzmaNativeDir>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+    <DirectPInvoke Include="lzma1900" />
+    <NativeLibrary Include="$(LzmaNativeDir)/lzma1900.lib" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == ''">
+    <None Include="$(LzmaNativeDir)/lzma1900.dll"
+          Link="lzma1900.dll"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

@@ -1,21 +1,42 @@
-﻿
-namespace BundleArchive;
+﻿using System.Text;
+using BundleArchive.Compression;
 
-internal static class Program
+unsafe
 {
-    private static int Main(string[] args)
+    byte[] input = Encoding.UTF8.GetBytes(
+        string.Concat(Enumerable.Repeat("Hello LZMA!", 1000))
+    );
+
+    byte[] output = new byte[input.Length + 4096];
+    byte[] properties = new byte[5];
+
+    nuint outputSize = (nuint)output.Length;
+    nuint propertiesSize = 5;
+
+    fixed (byte* src = input,
+                 dst = output,
+                 props = properties)
     {
-        Console.WriteLine("BundleArchive");
-        Console.WriteLine();
+        int result = Lzma1900.Compress(
+            dst,
+            ref outputSize,
+            src,
+            (nuint)input.Length,
+            props,
+            ref propertiesSize,
+            5,          // Level
+            1 << 23,    // Dictionary size
+            3,          // lc
+            0,          // lp
+            2,          // pb
+            32,         // Fast bytes
+            2           // Threads
+        );
 
-        Console.WriteLine($"Working directory: {Directory.GetCurrentDirectory()}");
-        Console.WriteLine($"Executable: {Environment.ProcessPath}");
-
-        Console.WriteLine("\nArguments:");
-
-        foreach (string arg in args)
-            Console.WriteLine($"  {arg}");
-
-        return 0;
+        Console.WriteLine($"Result: {result}");
     }
+
+    Console.WriteLine($"Original size: {input.Length}");
+    Console.WriteLine($"Compressed size: {outputSize}");
+    Console.WriteLine($"Properties: {Convert.ToHexString(properties)}");
 }
