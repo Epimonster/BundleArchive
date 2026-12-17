@@ -32,4 +32,12 @@ internal static unsafe partial class Lzma1900
         byte* props,
         nuint propsSize
     );
+
+    [LibraryImport(Library, EntryPoint = "UnityLzmaCompress")]
+    internal static partial int CompressUnity(
+        byte* src,
+        nuint srcLen,
+        byte* dest,
+        ref nuint destLen
+    );
 }

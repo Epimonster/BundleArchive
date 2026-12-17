@@ -9,6 +9,7 @@ set(SOURCES
     ${SDK}/LzmaDec.c
     ${SDK}/LzmaLib.c
     ${SDK}/Threads.c
+    UnityLzma.c
 )
 
 add_library(lzma1900_static STATIC ${SOURCES})
