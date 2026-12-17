@@ -1,42 +1,57 @@
-﻿using System.Text;
-using BundleArchive.Compression;
+﻿using System.Diagnostics;
+using System.Security.Cryptography;
+using NativeLzma = BundleArchive.Compression.Lzma1900;
+
+const string inputPath = "workspace/input/block_0000.bin";
+const string originalPath = "workspace/input/block_0000.lzma";
+const string outputPath = "workspace/output/native.lzma";
+
+byte[] input = File.ReadAllBytes(inputPath);
+byte[] original = File.ReadAllBytes(originalPath);
+
+byte[] output = new byte[
+    input.Length + input.Length / 3 + 65536
+];
+
+nuint outputSize = (nuint)output.Length;
+
+Console.WriteLine("LZMA SDK 19.00 - Native Encoder");
+Console.WriteLine("--------------------------------");
+Console.WriteLine($"Input size:     {input.Length:N0}");
+Console.WriteLine($"Original size:  {original.Length:N0}");
+
+var timer = Stopwatch.StartNew();
 
 unsafe
 {
-    byte[] input = Encoding.UTF8.GetBytes(
-        string.Concat(Enumerable.Repeat("Hello LZMA!", 1000))
-    );
-
-    byte[] output = new byte[input.Length + 4096];
-    byte[] properties = new byte[5];
-
-    nuint outputSize = (nuint)output.Length;
-    nuint propertiesSize = 5;
-
-    fixed (byte* src = input,
-                 dst = output,
-                 props = properties)
+    fixed (byte* src = input)
+    fixed (byte* dest = output)
     {
-        int result = Lzma1900.Compress(
-            dst,
-            ref outputSize,
+        int result = NativeLzma.CompressUnity(
             src,
             (nuint)input.Length,
-            props,
-            ref propertiesSize,
-            5,          // Level
-            1 << 23,    // Dictionary size
-            3,          // lc
-            0,          // lp
-            2,          // pb
-            32,         // Fast bytes
-            2           // Threads
+            dest,
+            ref outputSize
         );
 
-        Console.WriteLine($"Result: {result}");
+        if (result != 0)
+            throw new Exception($"LZMA error: {result}");
     }
-
-    Console.WriteLine($"Original size: {input.Length}");
-    Console.WriteLine($"Compressed size: {outputSize}");
-    Console.WriteLine($"Properties: {Convert.ToHexString(properties)}");
 }
+
+timer.Stop();
+
+Array.Resize(ref output, (int)outputSize);
+
+Directory.CreateDirectory("workspace/output");
+File.WriteAllBytes(outputPath, output);
+
+Console.WriteLine($"Native size:    {output.Length:N0}");
+Console.WriteLine($"Elapsed:        {timer.Elapsed.TotalSeconds:F3}s");
+
+Console.WriteLine();
+Console.WriteLine($"Original SHA256: {Convert.ToHexString(SHA256.HashData(original))}");
+Console.WriteLine($"Native SHA256:   {Convert.ToHexString(SHA256.HashData(output))}");
+
+Console.WriteLine();
+Console.WriteLine($"BYTE PERFECT: {original.AsSpan().SequenceEqual(output)}");

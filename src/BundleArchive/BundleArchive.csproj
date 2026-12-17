@@ -25,9 +25,8 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(RuntimeIdentifier)' == ''">
-    <None Include="$(LzmaNativeDir)/lzma1900.dll"
-          Link="lzma1900.dll"
-          CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(LzmaNativeDir)/lzma1900.dll" Link="lzma1900.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
 
 </Project>
