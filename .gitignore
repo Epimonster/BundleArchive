@@ -53,6 +53,7 @@ CMakeUserPresets.json
 *.o
 *.obj
 *.pdb
+**/.cache/
 
 # IDE-specific files
 .vs/
